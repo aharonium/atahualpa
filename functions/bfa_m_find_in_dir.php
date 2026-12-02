@@ -63,4 +63,4 @@ function bfa_m_find_in_dir_i_( $base, $pattern, $recursive, &$result ) {
     closedir( $dh );
     return true;
 }
-?>
+?>

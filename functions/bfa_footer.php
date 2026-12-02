@@ -107,4 +107,4 @@ function bfa_footer() {
 	return $result;
 
 }
-?>
+?>

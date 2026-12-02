@@ -135,7 +135,7 @@ pre, .wp_syntax {
 	$bfa_ata['layout_style_leftright_padding'] = "0"; }
 	if ( $bfa_ata['layout_style_leftright_padding'] != "0" ) { 
 	$bfa_ata['layout_min'] = (int) $bfa_ata['layout_min_width'] + ( $bfa_ata['layout_style_leftright_padding'] * 2 );
-	$bfa_ata['layout_max'] = (int) $bfa_ata['layout_max_width'] + ( $bfa_ata['layout_style_leftright_padding'] * 2 );
+	$bfa_ata['layout_max'] = (int) $bfa_ata['layout_max_width'] + ( $bfa_ata['layout_style_leftright_padding'] * 2 );	
 	} else {
 	$bfa_ata['layout_min'] = $bfa_ata['layout_min_width'];
 	$bfa_ata['layout_max'] = $bfa_ata['layout_max_width'];
@@ -2633,7 +2633,7 @@ ul#rmenu2 ul.rMenu-ver {
 }
 
 div#menu1 {
-	border: dashed 0px #ccc;
+	border: dashed 1px #ccc;
 }
 <?php } ?>
 
@@ -2957,4 +2957,4 @@ if ( isset($bfa_ata_preview) OR $bfa_ata['css_external'] == "Inline" OR
 ($bfa_ata_debug==1 AND $bfa_ata['allow_debug'] == "Yes" ) ) {
 	echo "</style>\n"; 
 }
-?>
+?>

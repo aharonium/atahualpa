@@ -1,4 +1,4 @@
-﻿<?php /* if index.php or another page template (copied from index.php) was not used */
+<?php /* if index.php or another page template (copied from index.php) was not used */
 global $bfa_ata, $cols, $left_col, $left_col2, $right_col, $right_col2;
 if (!isset($bfa_ata))  
 list($bfa_ata, $cols, $left_col, $left_col2, $right_col, $right_col2, $bfa_ata['h_blogtitle'], $bfa_ata['h_posttitle']) = bfa_get_options();
@@ -107,17 +107,14 @@ list($bfa_ata, $cols, $left_col, $left_col2, $right_col, $right_col2, $bfa_ata['
     -->
     <?php } ?>
 
-    
-<!-- default place for php wp_footer code -->
+    <?php wp_footer(); ?>
 </td>
 
 
 </tr>
 <?php } ?>
 
-</table>
-
-<!-- / layout -->
+</table><!-- / layout -->
 </div><!-- / container -->
 </div><!-- / wrapper -->
 <?php if ($bfa_ata['full_width_footer'] == "Yes") { ?>
@@ -136,12 +133,11 @@ list($bfa_ata, $cols, $left_col, $left_col2, $right_col, $right_col2, $bfa_ata['
     -->
     <?php } ?>
 
-<?php do_action('website_after'); ?>
+    <?php wp_footer(); ?>
 		</div>
 		<!-- / Full Width Footer -->
 <?php } ?>
 
 <?php bfa_incl('html_inserts_body_bottom'); ?>
-<?php wp_footer(); ?>
 </body>
-</html>
+</html>

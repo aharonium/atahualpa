@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: BFA Popular Posts
-Plugin URI: http://wordpress.bytesforall.com/
+Plugin URI: https://github.com/rivella50/atahualpa
 Description: Configurable WordPress widget that displays the most popular posts based on the number of comments 
 Version: 1.0
 Author: BFA Webdesign
@@ -193,4 +193,4 @@ and the modification Last X days by DJ Chuang www.djchuang.com
 	$control_ops = array('width' => 600, 'height' => 500);
 	wp_register_sidebar_widget('popular_posts', __('BFA Popular posts','atahualpa'), 'widget_mdv_most_commented', $widget_ops);
 	wp_register_widget_control('popular_posts', __('BFA Popular posts','atahualpa'), 'widget_mdv_most_commented_control', $control_ops);	
-?>
+?>

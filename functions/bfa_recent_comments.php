@@ -9,7 +9,7 @@ Author URI: http://www.bytesforall.com/
 */
 
 /*
-Based on v0.2.4 of Recent Comments Widget by Mika Perälä
+Based on v0.2.4 of Recent Comments Widget by Mika Perï¿½lï¿½
 http://mika.kfib.org/
 
 Based on v0.1.1 of the Simple Recent Comments-plugin by Raoul
@@ -362,4 +362,4 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 	$control_ops = array('width' => 600, 'height' => 500);
 	wp_register_sidebar_widget('recent_comments', __('BFA Recent Comments','atahualpa'), 'widget_simple_recent_comments', $widget_ops);
 	wp_register_widget_control('recent_comments',  __('BFA Recent Comments','atahualpa'), 'widget_simple_recent_comments_control', $control_ops);	
-?>
+?>

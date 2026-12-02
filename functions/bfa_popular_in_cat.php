@@ -144,4 +144,4 @@ and the modification Last X days by DJ Chuang www.djchuang.com
 	$control_ops = array('width' => 600, 'height' => 500);
 	wp_register_sidebar_widget('popular_in_cat', __('BFA Popular in Cat','atahualpa'), 'widget_mdv_most_commented_per_cat', $widget_ops);
 	wp_register_widget_control('popular_in_cat',  __('BFA Popular in Cat','atahualpa'), 'widget_mdv_most_commented_per_cat_control', $control_ops);	
-?>
+?>

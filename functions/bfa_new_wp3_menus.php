@@ -45,4 +45,4 @@ function bfa_new_wp3_menus($theme_location = "menu1", $alignment = "left") {
 	return $before_menu . $newmenu . $after_menu;
 		
 }
-?>
+?>

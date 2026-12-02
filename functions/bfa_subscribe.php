@@ -175,4 +175,4 @@ if($google_or_feedburner == "feedburner"){echo " CHECKED";}?> /> Old feedburner.
 	$control_ops = array('width' => 600, 'height' => 500);
 	wp_register_sidebar_widget('bfa_subscribe', 'BFA Subscribe', 'widget_bfa_subscribe', $widget_ops);
 	wp_register_widget_control('bfa_subscribe', 'BFA Subscribe', 'widget_bfa_subscribe_control', $control_ops);		
-?>
+?>

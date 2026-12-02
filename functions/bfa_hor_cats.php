@@ -1,5 +1,5 @@
 <?php
-
+if ( ! function_exists( 'bfa_hor_cats' ) ) :
 function bfa_hor_cats($sort_order = "ID", $order = "ASC", $levels = "", $titles = "No", $exclude = "") { 
 	
 	// allow option "order" only if Plugin "My category Order" is activated:
@@ -31,11 +31,12 @@ function bfa_hor_cats($sort_order = "ID", $order = "ASC", $levels = "", $titles 
 	}
 
 	return $list_cat_string;
-	//return '<a href="#" class="nks_cc_trigger_element">&#9776;&#xFE0E; Menu | &#128269;&#xFE0E;  Search</a>&nbsp;&nbsp;//&nbsp;&nbsp;<a href="/">Main</a>&nbsp;&nbsp;//&nbsp;&nbsp;';
 }
+endif;
 
 
 
+if ( ! function_exists( 'bfa_add_descr_cat_menu_links' ) ) :
 function bfa_add_descr_cat_menu_links($matches) {
 	
 	global $bfa_ata; 
@@ -44,8 +45,7 @@ function bfa_add_descr_cat_menu_links($matches) {
 		
 		if ( $bfa_ata['default_cat_descr_text'] != '' ) { 
 			$default_cat_descr = str_replace("%category%", $matches[2], $bfa_ata['default_cat_descr_text']);
-			// return '>'.$matches[2].'<br /><span class="cat-descr">'.$default_cat_descr.'</span></a>';
-			return '<a href="#" class="nks_cc_trigger_element">&#9776;&#xFE0E; Menu | &#128269;&#xFE0E;  Search</a>&nbsp;&nbsp;//&nbsp;&nbsp;<a href="/">Main</a>&nbsp;&nbsp;//&nbsp;&nbsp;';			
+			return '>'.$matches[2].'<br /><span class="cat-descr">'.$default_cat_descr.'</span></a>';
 		} else {
 			return '>'.$matches[2].'</a>';
 		}
@@ -55,4 +55,5 @@ function bfa_add_descr_cat_menu_links($matches) {
 	}
 	
 }
-?>
+endif;
+?>

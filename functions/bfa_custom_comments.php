@@ -25,4 +25,4 @@ global $bfa_ata, $post, $comment_id;
 		</div>
 		<?php comment_text() ?>
 		</div>
-<?php } ?>
+<?php } ?>
