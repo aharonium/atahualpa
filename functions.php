@@ -1239,24 +1239,6 @@ function bfa_footer_output($footer_content) {
 
 
 
-/*
- * Open Siddur site features (exports, site JSON data files, user taxonomies,
- * Languages & Scripts, query filters, SEO, search tweaks...) now live in the
- * "Open Siddur Site Functions" plugin: wp-content/plugins/opensiddur-site.
- *
- * TEMPORARY BRIDGE: until that plugin is activated, load it from here so the
- * site never runs without those functions. Once Plugins shows it as active,
- * delete this block.
- */
-if ( ! defined( 'OPENSIDDUR_SITE_VERSION' ) ) {
-    $opensiddur_site_plugin = WP_PLUGIN_DIR . '/opensiddur-site/opensiddur-site.php';
-    if ( file_exists( $opensiddur_site_plugin ) ) {
-        require_once $opensiddur_site_plugin;
-    }
-    unset( $opensiddur_site_plugin );
-}
-
-
 
 /**
  * Registers an editor stylesheet for the current theme. 
