@@ -8,4 +8,4 @@
 <input name="submit" value="Search" type="image" src="<?php echo get_template_directory_uri(); ?>/images/magnifier2-gray.gif" style="display: block; border:none; padding: 0 0 0 5px; margin: 0;" />
 </td>
 </tr></table>
-</form>
+</form>

@@ -156,4 +156,4 @@ ddtabcontent.prototype={
 		}
 	} //END int() function
 
-} //END Prototype assignment
+} //END Prototype assignment

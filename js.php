@@ -259,4 +259,4 @@ if ( isset($bfa_ata_preview) OR $bfa_ata['javascript_external'] == "Inline" OR
 ( isset($bfa_ata_debug) AND $bfa_ata['allow_debug'] == "Yes" ) ) {
 	echo "</script>\n"; 
 }
-?>
+?>

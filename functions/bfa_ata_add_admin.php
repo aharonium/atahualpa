@@ -60,4 +60,4 @@ function bfa_ata_add_admin() {
 	// Since 3.6.8:
 	add_action( "admin_print_styles-$atapage", 'bfa_ata_admin_enqueue' );
 }
-?>
+?>

@@ -269,4 +269,4 @@ else : /* If there are no posts: */ ?>
 <?php endif; /* END of: If there are no posts */ ?>
 <?php $wp_query = $mccq_page;  /* reset the page id */ ?>
 
-<?php get_footer(); ?>
+<?php get_footer(); ?>

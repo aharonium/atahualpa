@@ -27,14 +27,17 @@ function bfa_post_kicker($before = '<div class="post-kicker">', $after = '</div>
 
 function bfa_post_headline($before = '<div class="post-headline">', $after = '</div>') 
 {
-	global $bfa_ata, $post;
+	global $bfa_ata, $post, $newemoji;
+
 
 //  Case 1 - 'Use Post / Page Options' is no, then just use the post/page title
 	if ($bfa_ata['page_post_options'] == 'No') {
 		echo $before; 
-		?><h<?php echo $bfa_ata['h_posttitle']; ?>><?php 
+		?><?php echo $newemoji; ?><?php 
+		/* ?><h<?php echo $bfa_ata['h_posttitle']; ?>><?php echo $newemoji; ?><?php */
 			if ( is_single() OR is_page() ) {
-				the_title(); ?></h<?php echo $bfa_ata['h_posttitle']; ?>><?php
+				/* the_title(); ?></h<?php echo $bfa_ata['h_posttitle']; ?>><?php */
+				the_title(); ?><?php
 			} else { ?>
 				<a href="<?php the_permalink() ?>" rel="bookmark" title="<?php _e('Permanent Link to ','atahualpa') . the_title_attribute('echo=1') ?>">
 				<?php the_title(); ?></a></h<?php echo $bfa_ata['h_posttitle']; ?>><?php
@@ -90,7 +93,7 @@ function bfa_post_headline($before = '<div class="post-headline">', $after = '</
 
 
 
-function bfa_post_byline($before = '<div class="post-byline">', $after = '</div>') 
+function bfa_post_byline($before = '<div class="post-byline" class="print-only">', $after = '</div>') 
 {
 	global $bfa_ata, $post;
 	
@@ -143,7 +146,13 @@ function bfa_post_bodycopy($before = '<div class="post-bodycopy clearfix">', $af
 	}
 	
 	if ($do_full_post == 1) {
-		$bfa_ata_more_tag_final = str_replace("%post-title%", the_title('', '', false), $bfa_ata['more_tag']);
+		// $bfa_ata_more_tag_final = str_replace("%post-title%", the_title('', '', false), $bfa_ata['more_tag']);
+		$bfa_ata_more_tag_final = str_replace(
+            "%post-title%",
+            the_title('', '', false),
+            (string) ($bfa_ata['more_tag'] ?? '')
+        );
+
 		the_content($bfa_ata_more_tag_final); 
 	} else { 
 		if (function_exists('the_post_thumbnail') AND !function_exists('tfe_get_image')) {
@@ -256,4 +265,4 @@ function bfa_get_comments()
 		}
 	}
 }
-?>
+?>

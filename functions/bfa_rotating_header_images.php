@@ -43,4 +43,4 @@ function bfa_rotating_header_images() {
 
 return $bfa_header_images;
 }
-?>
+?>

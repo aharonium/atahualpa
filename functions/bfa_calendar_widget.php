@@ -12,4 +12,4 @@ function bfa_widget_calendar($args) {
 	$widget_ops = array('classname' => 'widget_calendar', 'description' => __("A calendar of your blog's posts","atahualpa") );
 	wp_unregister_sidebar_widget('calendar', __('Calendar','atahualpa'), 'wp_widget_calendar', $widget_ops);
 	wp_register_sidebar_widget('calendar', __('Calendar','atahualpa'), 'bfa_widget_calendar', $widget_ops);
-?>
+?>

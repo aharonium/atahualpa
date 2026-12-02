@@ -130,4 +130,4 @@ $comment_form_settings = array(
 
 <?php // Using the new function comment_form() with the custom settings $comment_form_settings 
 comment_form($comment_form_settings); 
-?>
+?>

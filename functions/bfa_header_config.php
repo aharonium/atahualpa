@@ -356,4 +356,4 @@ function bfa_header_config() {
 
 	return $final_header;
 }
-?>
+?>

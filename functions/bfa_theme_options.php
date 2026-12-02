@@ -7,13 +7,15 @@ $templateURI = get_template_directory_uri();
 $wordpress_base = home_url();
 
 // /wp-content/themes/atahualpa/
-$template_path = str_replace( $wordpress_base, '', $templateURI) . '/';
+$template_path = str_replace($wordpress_base, '', $templateURI) . '/';
 
 // example.com/home
-$server_name_incl_wp_dir = str_replace("http://", "", $wordpress_base);
+$host = parse_url($wordpress_base, PHP_URL_HOST);
+$server_name = $_SERVER['SERVER_NAME'] ?? $host;
+$server_name_incl_wp_dir = preg_replace('#^https?://#', '', $wordpress_base);
 
 // /home
-$wordpress_dir = str_replace($_SERVER['SERVER_NAME'], '', $server_name_incl_wp_dir);
+$wordpress_dir = str_replace($server_name, '', $server_name_incl_wp_dir);
 
 // /home/wp-content/themes/atahualpa/
 $css_img_path = $wordpress_dir . $template_path;
@@ -163,7 +165,7 @@ $options1 = array(
 	"type" 		=> "info",
 	"info" 		=> "<br />Export the current Atahualpa settings and download them as a text file. This text file can be imported into this or another 
 					Atahualpa 3.4.7+ installation:<br /><br /><a class='button' href='" . $wordpress_base . "/?bfa_ata_file=settings-download' id='settings-download'><strong>Export &amp; Download</strong> Atahualpa Settings File</a>
-					<br /><br />The file will be named <code>ata-" . str_replace('.','', $_SERVER['SERVER_NAME']) . "-" . date('Y') . date('m') . date('d') . ".txt</code>. After you downloaded it, 
+					<br /><br />The file will be named <code>ata-" . str_replace('.', '', $server_name) . "-" . date('Y') . date('m') . date('d') . ".txt</code>. After you downloaded it, 
 					you can (but don't need to) rename the file to something more meaningful.
 					"
 ),
@@ -504,7 +506,7 @@ For <strong>MULTI SITES</strong>, you should choose the 'wp-content' option and 
             upload a <code>your-file-name.ico</code> to
             <strong>". $css_img_path ."images/favicon/</strong><br /><br />
             Leave blank to show no favicon.<br /><br />
-            <em>If the icon doesn't show: In some browsers you might
+            <em>If the icon doesn't show: In some browsers such as IE6 you might
             have to clear cache and history and restart the browser</em><br />
             <br /><em>1-favicon.ico - 44-favicon.ico are available as big
             .png files (up to 128x128) at
@@ -3239,6 +3241,13 @@ h6 { font-size: 1.15em; margin: 1.67em 0; font-weight: bold; }<br /></code><br /
 			directory isn't writable and you cannot make it writable."),
 */
 
+    array(    "name" => "IE6 PNG Fix CSS Selectors",
+    	    "category" => "css-javascript",
+             "id" => "pngfix_selectors",
+            "type" => "textarea-large",
+            "std" => "",
+            "info" => "If you're using transparent PNG images, put the CSS selectors here that contain tranparent PNG images, so 
+			a IE6 PNG tranparency fix can be applied on those elements. Separate selectors with commas. <br>For example you would use <strong>a.posts-icon, a.comments-icon, a.email-icon, img.logo</strong>"),
 			
     array(    "name" => "CSS: Compress?",
     	    "category" => "css-javascript",
@@ -3296,4 +3305,4 @@ if (function_exists('wp_list_comments')) {
 	$options = array_merge($options1, $options3);  // WP 2.6 and older
 }
 
-?>
+?>

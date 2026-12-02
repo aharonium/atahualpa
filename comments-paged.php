@@ -214,4 +214,4 @@ if ('open' == $post->comment_status) : ?>
 	<!-- / If Login is not required, or User is logged in -->
 	
 <?php endif; ?>
-<!-- If comments are open -->
+<!-- If comments are open -->

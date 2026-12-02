@@ -561,4 +561,4 @@ AjaxUpload.prototype = {
 		return form;
 	}	
 };
-})();
+})();

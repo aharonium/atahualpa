@@ -1,7 +1,7 @@
 <?php
 function bfa_comments($comment, $args, $depth) {
 
-global $bfa_ata, $post;
+global $bfa_ata, $post, $comment_id;
 
    $GLOBALS['comment'] = $comment; ?>
 		<li <?php comment_class($class='clearfix') ?> id="comment-<?php comment_ID(); ?>">
@@ -25,4 +25,4 @@ global $bfa_ata, $post;
 		</div>
 		<?php comment_text() ?>
 		</div>
-<?php } ?>
+<?php } ?>

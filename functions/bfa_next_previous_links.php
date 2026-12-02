@@ -174,4 +174,4 @@ function bfa_next_previous_comments_links($location = "Above") {
 		}
 	}
 }
-?>
+?>
