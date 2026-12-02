@@ -1524,6 +1524,76 @@ function has_term_have_children( $term_id = '', $taxonomy = 'category' )
 
 
 
+/*
+ * Access control for the export endpoints below
+ * (wp-admin/admin-post.php?action=export2json, export_xml, export_html,
+ * export_odt, export_all_ids).
+ *
+ * A request is allowed only if it comes from:
+ *   1. a logged-in user who can edit posts (the WordPress admin backend).
+ *      Drafts can be exported only by users allowed to read them; or
+ *   2. a script that sends the secret key in an "X-OpenSiddur-Export-Key"
+ *      header (scripts/export_json.py). The key is defined in wp-config.php:
+ *          define( 'OPENSIDDUR_EXPORT_KEY', '...at least 32 random characters...' );
+ *      Key-authenticated requests can export only published posts and pages.
+ *
+ * Everyone else, including crawlers, gets a 403. If the key is not defined,
+ * only logged-in users can export.
+ */
+function opensiddur_export_actions() {
+    return array( 'export2json', 'export_xml', 'export_html', 'export_odt', 'export_all_ids' );
+}
+
+function opensiddur_export_key_is_valid() {
+    if ( ! defined( 'OPENSIDDUR_EXPORT_KEY' ) || strlen( (string) OPENSIDDUR_EXPORT_KEY ) < 32 ) {
+        return false;
+    }
+    $sent = isset( $_SERVER['HTTP_X_OPENSIDDUR_EXPORT_KEY'] )
+        ? (string) $_SERVER['HTTP_X_OPENSIDDUR_EXPORT_KEY']
+        : '';
+    return $sent !== '' && hash_equals( (string) OPENSIDDUR_EXPORT_KEY, $sent );
+}
+
+function opensiddur_guard_export_endpoints() {
+    global $pagenow;
+
+    if ( 'admin-post.php' !== $pagenow ) {
+        return;
+    }
+    $action = isset( $_REQUEST['action'] ) ? (string) $_REQUEST['action'] : '';
+    if ( ! in_array( $action, opensiddur_export_actions(), true ) ) {
+        return;
+    }
+
+    nocache_headers();
+    header( 'X-Robots-Tag: noindex, nofollow', true );
+
+    $post_id = isset( $_GET['post_id'] ) ? absint( $_GET['post_id'] ) : 0;
+
+    // 1. Logged-in users from the admin backend
+    if ( is_user_logged_in() ) {
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_die( 'You are not allowed to export posts.', 'Forbidden', array( 'response' => 403 ) );
+        }
+        if ( $post_id && ! current_user_can( 'read_post', $post_id ) ) {
+            wp_die( 'You are not allowed to export this post.', 'Forbidden', array( 'response' => 403 ) );
+        }
+        return;
+    }
+
+    // 2. Scripts with the export key
+    if ( ! opensiddur_export_key_is_valid() ) {
+        wp_die( 'Forbidden', 'Forbidden', array( 'response' => 403 ) );
+    }
+    if ( $post_id && 'publish' !== get_post_status( $post_id ) ) {
+        wp_die( 'Post not found', 'Not Found', array( 'response' => 404 ) );
+    }
+}
+// admin-post.php runs admin_init before it calls the export action.
+add_action( 'admin_init', 'opensiddur_guard_export_endpoints', 1 );
+
+
+
 // Export Post Data in JSON format 
 function export2json() {
     if (!isset($_GET['post_id'])) {
